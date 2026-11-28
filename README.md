@@ -1,6 +1,20 @@
 # Faction Engine
 
-Data-driven faction relations for NeoForge 1.21.1.
+一个面向 **NeoForge 1.21.1** 的数据驱动阵营框架：用数据包定义阵营、成员、敌对关系和目标规则，并提供完整的游戏内编辑器与阵营旗帜。
+
+A data-driven faction framework for NeoForge 1.21.1: define factions, members, relations and targeting rules with data packs, plus an in-game editor and faction flags.
+
+## 1.0.0 简介
+
+- 阵营完全由数据包定义，支持多阵营归属与继承
+- 敌对关系带优先级，目标按关系优先级和距离选择
+- 同阵营伤害有忍耐次数，超过后才反击
+- 内置亡灵、人类、掠夺者、群友、下界、末影等阵营
+- 游戏内编辑器：成员、父级、关系、旗帜、日志
+- 20×40 阵营旗帜绘制，支持导入手持原版旗帜或本地 PNG/JPG
+- 创造模式专属「阵营魔杖」，右键打开编辑器
+- 创造/旁观模式不会被阵营目标锁定
+- 可选 `FACTION_ONLY` 模式，由阵营关系接管原版目标选择
 
 ## What it does
 
@@ -74,7 +88,9 @@ See `docs/example-data/` (not loaded automatically).
 - `/faction leave <faction>` — leave a directly joined faction.
 - `/faction editor` — open the in-game faction editor (requires cheat/admin permission level 2).
 
-The editor can create/delete factions, rename them, add/remove entity members, set rank, toggle combatant/anger/auto-join, and set hostile/neutral relations. Saving writes `world/datapacks/faction_editor` and enables it automatically.
+The editor can create/delete factions, rename them, add/remove entity members, set parent/rank, toggle combatant/anger/auto-join, manage hostile/friendly/neutral relations, draw/import flags, and show a session log. Saving writes `world/datapacks/faction_editor` and enables it automatically.
+
+The creative-only **Faction Wand** (`faction:faction_wand`) opens the editor by right-clicking. It has no recipe or loot table, so it cannot be obtained in survival.
 
 Players start with no faction. A player may join multiple non-hostile factions; inherited parent factions are considered when checking hostility.
 
@@ -86,9 +102,13 @@ Players start with no faction. A player may join multiple non-hostile factions; 
 - `target_range`
 - `anger_radius`
 - `same_faction_tolerance` (default 3)
+- `target_mode`:
+  - `VANILLA_PLUS_FACTION` — keep vanilla targeting and add faction rules (default)
+  - `FACTION_ONLY` — faction relations decide mob targets; non-faction entities keep vanilla behavior
 
 ## Notes
 
-- A faction target goal only targets `Mob` entities, not players, unless anger sets a player target.
+- Creative/spectator players are never locked as faction targets.
+- A faction target only considers entities with faction data, plus factionless players in `FACTION_ONLY` mode.
 - `combatant` is data-driven. Do not mark passive animals as combatants.
 - Faction IDs are resolved at server resource reload; use `/reload` after editing data packs.
