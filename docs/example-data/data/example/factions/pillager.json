@@ -1,0 +1,6 @@
+{
+  "members": ["minecraft:pillager", "minecraft:vindicator", "minecraft:evoker", "minecraft:illusioner", "minecraft:ravager"],
+  "parents": ["example:human", "example:bandit"],
+  "combatant": true,
+  "anger": true
+}

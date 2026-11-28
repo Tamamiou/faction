@@ -1,0 +1,15 @@
+{
+  "name": "人类",
+  "rank": 0,
+  "members": [
+    "minecraft:villager",
+    "minecraft:wandering_trader",
+    "minecraft:iron_golem",
+    "minecraft:snow_golem"
+  ],
+  "parents": [],
+  "combatant": true,
+  "anger": true,
+  "auto_join": false,
+  "join_requirements": []
+}

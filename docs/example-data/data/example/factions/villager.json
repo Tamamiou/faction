@@ -1,0 +1,6 @@
+{
+  "members": ["minecraft:villager", "minecraft:wandering_trader"],
+  "parents": ["example:human", "example:good"],
+  "combatant": false,
+  "anger": true
+}

@@ -1,0 +1,14 @@
+{
+  "name": "末影",
+  "rank": 0,
+  "members": [
+    "minecraft:enderman",
+    "minecraft:endermite",
+    "minecraft:ender_dragon"
+  ],
+  "parents": [],
+  "combatant": true,
+  "anger": true,
+  "auto_join": false,
+  "join_requirements": []
+}

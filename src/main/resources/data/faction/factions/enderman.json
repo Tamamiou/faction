@@ -1,0 +1,12 @@
+{
+  "name": "末影人",
+  "rank": 0,
+  "members": [
+    "minecraft:enderman"
+  ],
+  "parents": [],
+  "combatant": true,
+  "anger": true,
+  "auto_join": false,
+  "join_requirements": []
+}

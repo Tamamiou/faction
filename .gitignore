@@ -1,0 +1,12 @@
+.gradle/
+build/
+run/
+.idea/
+*.iml
+out/
+new_import.txt
+new_init.txt
+make_factions.py
+adjust_factions.py
+remove_goodfolk.py
+export_datapack.py

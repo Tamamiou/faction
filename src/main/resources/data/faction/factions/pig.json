@@ -1,0 +1,17 @@
+{
+  "name": "群友！？",
+  "rank": 0,
+  "members": [
+    "minecraft:pig",
+    "minecraft:piglin",
+    "minecraft:piglin_brute",
+    "minecraft:zombified_piglin",
+    "minecraft:hoglin",
+    "minecraft:zoglin"
+  ],
+  "parents": [],
+  "combatant": false,
+  "anger": false,
+  "auto_join": false,
+  "join_requirements": []
+}

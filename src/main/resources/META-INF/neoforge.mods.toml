@@ -1,0 +1,24 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+
+[[mods]]
+modId = "faction"
+version = "0.1.0"
+displayName = "Faction Engine"
+description = "Data-driven factions, relation priorities, anger propagation and faction targeting."
+authors = "tamamiou"
+
+[[dependencies.faction]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.faction]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"

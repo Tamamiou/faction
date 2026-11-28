@@ -1,0 +1,16 @@
+{
+  "name": "下界",
+  "rank": 0,
+  "members": [
+    "minecraft:blaze",
+    "minecraft:ghast",
+    "minecraft:magma_cube",
+    "minecraft:skeleton",
+    "minecraft:wither_skeleton"
+  ],
+  "parents": [],
+  "combatant": true,
+  "anger": true,
+  "auto_join": false,
+  "join_requirements": []
+}

@@ -1,0 +1,6 @@
+{
+  "members": ["minecraft:skeleton", "minecraft:stray"],
+  "parents": ["example:undead"],
+  "combatant": true,
+  "anger": true
+}

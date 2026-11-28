@@ -1,0 +1,6 @@
+{
+  "members": ["minecraft:zombie", "minecraft:husk", "minecraft:drowned"],
+  "parents": ["example:undead"],
+  "combatant": true,
+  "anger": true
+}

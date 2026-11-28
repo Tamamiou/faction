@@ -1,0 +1,6 @@
+{
+  "relations": [
+    { "a": "example:human", "b": "example:undead", "priority": 100 },
+    { "a": "example:bandit", "b": "example:good", "priority": 50 }
+  ]
+}

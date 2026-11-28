@@ -1,0 +1,6 @@
+{
+  "members": ["minecraft:witch"],
+  "parents": ["example:bandit"],
+  "combatant": true,
+  "anger": true
+}

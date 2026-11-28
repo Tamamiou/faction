@@ -1,0 +1,13 @@
+{
+  "name": "寄生虫",
+  "rank": 0,
+  "members": [
+    "minecraft:silverfish",
+    "minecraft:endermite"
+  ],
+  "parents": [],
+  "combatant": true,
+  "anger": true,
+  "auto_join": false,
+  "join_requirements": []
+}

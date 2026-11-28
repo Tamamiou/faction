@@ -1,0 +1,22 @@
+{
+  "relations": [
+    {
+      "a": "faction:undead",
+      "b": "faction:human",
+      "type": "hostile",
+      "priority": 100
+    },
+    {
+      "a": "faction:human",
+      "b": "faction:pillager",
+      "type": "hostile",
+      "priority": 100
+    },
+    {
+      "a": "faction:enderman",
+      "b": "faction:endermite",
+      "type": "hostile",
+      "priority": 100
+    }
+  ]
+}

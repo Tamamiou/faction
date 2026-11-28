@@ -1,0 +1,23 @@
+{
+  "name": "亡灵",
+  "rank": 0,
+  "members": [
+    "minecraft:zombie",
+    "minecraft:zombie_villager",
+    "minecraft:husk",
+    "minecraft:drowned",
+    "minecraft:zombie_horse",
+    "minecraft:skeleton",
+    "minecraft:stray",
+    "minecraft:bogged",
+    "minecraft:skeleton_horse",
+    "minecraft:wither_skeleton",
+    "minecraft:zombified_piglin",
+    "minecraft:phantom"
+  ],
+  "parents": [],
+  "combatant": true,
+  "anger": true,
+  "auto_join": false,
+  "join_requirements": []
+}

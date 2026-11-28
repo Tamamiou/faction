@@ -1,0 +1,6 @@
+{
+  "members": ["vampirism:hunter", "vampirism:advanced_hunter", "vampirism:hunter_imob"],
+  "parents": ["example:human"],
+  "combatant": true,
+  "anger": true
+}
