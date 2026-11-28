@@ -1,20 +1,18 @@
 # Faction Engine
 
-一个面向 **NeoForge 1.21.1** 的数据驱动阵营框架：用数据包定义阵营、成员、敌对关系和目标规则，并提供完整的游戏内编辑器与阵营旗帜。
+A data-driven faction framework for NeoForge 1.21.1. Define factions, members, relations and targeting rules with data packs, plus a complete in-game editor and faction flags.
 
-A data-driven faction framework for NeoForge 1.21.1: define factions, members, relations and targeting rules with data packs, plus an in-game editor and faction flags.
+## 1.0.0 Overview
 
-## 1.0.0 简介
-
-- 阵营完全由数据包定义，支持多阵营归属与继承
-- 敌对关系带优先级，目标按关系优先级和距离选择
-- 同阵营伤害有忍耐次数，超过后才反击
-- 内置亡灵、人类、掠夺者、群友、下界、末影等阵营
-- 游戏内编辑器：成员、父级、关系、旗帜、日志
-- 20×40 阵营旗帜绘制，支持导入手持原版旗帜或本地 PNG/JPG
-- 创造模式专属「阵营魔杖」，右键打开编辑器
-- 创造/旁观模式不会被阵营目标锁定
-- 可选 `FACTION_ONLY` 模式，由阵营关系接管原版目标选择
+- Factions are fully data-driven and support multiple memberships and inheritance
+- Hostile relations use priorities; targeting prefers higher priority and nearer targets
+- Same-faction damage has a tolerance threshold before retaliation
+- Built-in factions include Undead, Human, Pillager, Pig, Nether, End and Parasite groups
+- In-game editor for members, parents, relations, flags and session logs
+- 20×40 faction flag editor with held-banner import and local PNG/JPG import
+- Creative-only Faction Wand opens the editor on right-click
+- Creative and spectator players are never locked as faction targets
+- Optional `FACTION_ONLY` mode lets faction relations take over target selection
 
 ## What it does
 
