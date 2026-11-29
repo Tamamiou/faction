@@ -20,6 +20,12 @@ A data-driven faction framework for NeoForge 1.21.1. Define factions, members, r
 - Fixed Iron's Spellbooks Ice Spider preview (zero normal vector)
 - Firefly Swarm is an invisible spell projectile and is now marked as having no visible model
 
+## 1.0.2
+
+- Restored all mobs in the entity picker; removed the over-aggressive AI-goal filter
+- Added `config/faction_entity_filter.json` with `filtered` and `force_include` lists
+- Default filter hides Create: SA modules and spell projectile entities
+
 ## What it does
 
 - Factions are defined entirely by data packs.

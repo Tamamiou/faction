@@ -55,11 +55,13 @@ public final class EntityPickerScreen extends Screen {
         this.factionId = factionId;
         this.previousJson = previousJson;
         parseMembers();
+        EntityFilter entityFilter = EntityFilter.load();
         for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) {
             ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(type);
             if (id != null && type.canSummon()) {
                 Entity entity = Minecraft.getInstance().level == null ? null : type.create(Minecraft.getInstance().level);
-                if (entity instanceof net.minecraft.world.entity.Mob) {
+                if (entity instanceof net.minecraft.world.entity.Mob mob
+                        && !entityFilter.shouldFilter(id, mob.getClass())) {
                     all.add(type);
                     namespaces.add(id.getNamespace());
                 }
