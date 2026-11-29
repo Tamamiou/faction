@@ -65,7 +65,6 @@ public final class FactionEditorScreen extends Screen {
                     FactionRow row = new FactionRow();
                     row.id = object.get("id").getAsString();
                     row.name = object.has("name") ? object.get("name").getAsString() : row.id;
-                    row.rankParent = object.has("rank_parent") ? object.get("rank_parent").getAsString() : null;
                     JsonElement flag = object.get("flag");
                     if (flag != null && flag.isJsonPrimitive() && flag.getAsJsonPrimitive().isString()) {
                         System.arraycopy(com.tamamiou.faction.FlagCodec.decode(flag.getAsString(), 800), 0, row.flag, 0, row.flag.length);
@@ -248,15 +247,6 @@ public final class FactionEditorScreen extends Screen {
         return selected == null ? "" : selected.id;
     }
 
-    private String factionName(String id) {
-        for (FactionRow row : factions) {
-            if (row.id.equals(id)) {
-                return row.name;
-            }
-        }
-        return id;
-    }
-
     private void openEntityPicker() {
         if (selected != null) {
             net.minecraft.client.Minecraft.getInstance().setScreen(new EntityPickerScreen(selected.id, rawJson));
@@ -366,7 +356,6 @@ public final class FactionEditorScreen extends Screen {
     private static final class FactionRow {
         String id;
         String name;
-        String rankParent;
         final int[] flag = new int[800];
         boolean combatant;
         boolean anger;

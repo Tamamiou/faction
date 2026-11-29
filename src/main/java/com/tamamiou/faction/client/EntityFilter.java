@@ -21,10 +21,15 @@ public final class EntityFilter {
 
     private static final List<String> DEFAULT_FILTERED = List.of(
             "irons_spellbooks:firefly_swarm",
+            "irons_spellbooks:summoned_sword",
+            "irons_spellbooks:summoned_rapier",
+            "irons_spellbooks:summoned_claymore",
+            "twilightforest:plateau_boss",
             "create_sa:vault_module",
             "create_sa:drill_module",
             "create_sa:fan_module",
-            "create_sa:picked_block",
+            "create_sa:lifted_block",
+            "create_sa:brass_cube_r",
             "create_sa:magnet_module",
             "create_sa:storage_module"
     );

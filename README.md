@@ -26,6 +26,14 @@ A data-driven faction framework for NeoForge 1.21.1. Define factions, members, r
 - Added `config/faction_entity_filter.json` with `filtered` and `force_include` lists
 - Default filter hides Create: SA modules and spell projectile entities
 
+## 1.1.0
+
+- Entity preview now caches and ticks the preview entity, fixing animation jitter with resource packs and EMF
+- Fixed Iron's Spellbooks Ice Spider, Twilight Forest Snow Guardian and Rising Zombie previews
+- Corrected Create: SA filter IDs and added summoned swords and technical entities
+- Added preview diagnostics for entities without a visible model
+- Removed dead client code and obsolete 8×8 flag compatibility branches
+
 ## What it does
 
 - Factions are defined entirely by data packs.

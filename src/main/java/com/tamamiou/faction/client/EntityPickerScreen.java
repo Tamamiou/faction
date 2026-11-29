@@ -255,15 +255,27 @@ public final class EntityPickerScreen extends Screen {
             boolean member = selectedId != null && currentMembers.contains(selectedId.toString());
             graphics.drawString(font, member ? "已在阵营" : "未加入",
                     previewX, y + 30, member ? 0x66DD66 : 0x777777, false);
-            if (selectedId != null && selectedId.toString().equals("irons_spellbooks:firefly_swarm")) {
-                graphics.drawString(font, "法术弹体：没有可见模型", previewX, y + 42, 0xE0B050, false);
+            String issue = previewIssue(selectedId);
+            if (!issue.isBlank()) {
+                graphics.drawString(font, issue, previewX, y + 42, 0xE0B050, false);
             }
-            renderEntity(graphics, previewX + (x + w - previewX) / 2, y + Math.max(70, h / 2),
-                    40, mouseX, mouseY);
+            renderEntity(graphics, previewX + (x + w - previewX) / 2, y + Math.max(70, h / 2), 40);
         } else {
             graphics.drawString(font, "点击左侧生物预览", previewX, y + h / 2, 0x777777, false);
         }
         super.render(graphics, mouseX, mouseY, partialTick);
+    }
+
+    private static String previewIssue(ResourceLocation id) {
+        if (id == null) {
+            return "";
+        }
+        return switch (id.toString()) {
+            case "irons_spellbooks:firefly_swarm" -> "法术弹体：没有可见模型";
+            case "twilightforest:plateau_boss" -> "技术实体：没有可见模型";
+            case "nomansland:living_pot" -> "模型需要罐体数据";
+            default -> "";
+        };
     }
 
     private static String trimToWidth(String value, int width) {
@@ -295,21 +307,51 @@ public final class EntityPickerScreen extends Screen {
     }
 
     private static void prepareSpecialPreview(LivingEntity living) {
+        String className = living.getClass().getName();
         // Iron's Spellbooks renders the ice spider relative to its wall normal.
         // A fresh preview entity has a zero normal, which produces NaN rotation and hides the model.
-        if (living.getClass().getName().equals("io.redspace.ironsspellbooks.entity.mobs.ice_spider.IceSpiderEntity")) {
-            try {
-                java.lang.reflect.Field normal = living.getClass().getField("normal");
-                java.lang.reflect.Field lastNormal = living.getClass().getField("lastNormal");
-                net.minecraft.world.phys.Vec3 up = new net.minecraft.world.phys.Vec3(0, 1, 0);
-                normal.set(living, up);
-                lastNormal.set(living, up);
-            } catch (ReflectiveOperationException ignored) {
-            }
+        if (className.equals("io.redspace.ironsspellbooks.entity.mobs.ice_spider.IceSpiderEntity")) {
+            setVec3Field(living, "normal", new net.minecraft.world.phys.Vec3(0, 1, 0));
+            setVec3Field(living, "lastNormal", new net.minecraft.world.phys.Vec3(0, 1, 0));
+        }
+        // Twilight Forest snow guardians are armor-only models; give the preview a visible set.
+        if (className.equals("twilightforest.entity.monster.SnowGuardian")) {
+            living.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,
+                    new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_HELMET));
+            living.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST,
+                    new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_CHESTPLATE));
+            living.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS,
+                    new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_LEGGINGS));
+            living.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET,
+                    new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_BOOTS));
+        }
+        // Rising zombies stay invisible until their rising counter is high enough.
+        if (className.equals("twilightforest.entity.monster.RisingZombie")) {
+            setRisingTicks(living);
         }
     }
 
-    private void renderEntity(GuiGraphics graphics, int px, int py, int scale, int mouseX, int mouseY) {
+    private static void setVec3Field(LivingEntity living, String name, net.minecraft.world.phys.Vec3 value) {
+        try {
+            java.lang.reflect.Field field = living.getClass().getField(name);
+            field.set(living, value);
+        } catch (ReflectiveOperationException ignored) {
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void setRisingTicks(LivingEntity living) {
+        try {
+            java.lang.reflect.Field field = living.getClass().getDeclaredField("RISING_TICKS");
+            field.setAccessible(true);
+            net.minecraft.network.syncher.EntityDataAccessor<Integer> accessor =
+                    (net.minecraft.network.syncher.EntityDataAccessor<Integer>) field.get(null);
+            living.getEntityData().set(accessor, 20);
+        } catch (ReflectiveOperationException ignored) {
+        }
+    }
+
+    private void renderEntity(GuiGraphics graphics, int px, int py, int scale) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || selected == null) {
             return;

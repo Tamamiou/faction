@@ -10,7 +10,6 @@ import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 
 import java.util.ArrayList;
@@ -185,9 +184,6 @@ public final class FactionData {
                 for (JsonElement element : flagArray) {
                     flag.add(element.getAsInt());
                 }
-            }
-            if (flag.size() == 64) {
-                flag.clear();
             }
             next.put(entry.getKey(), new FactionDefinition(entry.getKey(), name, rank, rankParent, members, parents, combatant, anger, autoJoin,
                     List.copyOf(requirements), List.copyOf(flag)));
