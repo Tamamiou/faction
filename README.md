@@ -14,6 +14,12 @@ A data-driven faction framework for NeoForge 1.21.1. Define factions, members, r
 - Creative and spectator players are never locked as faction targets
 - Optional `FACTION_ONLY` mode lets faction relations take over target selection
 
+## 1.0.1
+
+- Fixed entity preview jitter caused by recreating preview entities every frame
+- Fixed Iron's Spellbooks Ice Spider preview (zero normal vector)
+- Firefly Swarm is an invisible spell projectile and is now marked as having no visible model
+
 ## What it does
 
 - Factions are defined entirely by data packs.

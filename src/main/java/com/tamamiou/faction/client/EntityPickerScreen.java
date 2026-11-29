@@ -43,6 +43,8 @@ public final class EntityPickerScreen extends Screen {
     private float previewPitch = 0.43633232F;
     private int holdYaw;
     private int holdPitch;
+    private LivingEntity previewEntity;
+    private EntityType<?> previewEntityType;
     private int x;
     private int y;
     private int w;
@@ -251,6 +253,9 @@ public final class EntityPickerScreen extends Screen {
             boolean member = selectedId != null && currentMembers.contains(selectedId.toString());
             graphics.drawString(font, member ? "已在阵营" : "未加入",
                     previewX, y + 30, member ? 0x66DD66 : 0x777777, false);
+            if (selectedId != null && selectedId.toString().equals("irons_spellbooks:firefly_swarm")) {
+                graphics.drawString(font, "法术弹体：没有可见模型", previewX, y + 42, 0xE0B050, false);
+            }
             renderEntity(graphics, previewX + (x + w - previewX) / 2, y + Math.max(70, h / 2),
                     40, mouseX, mouseY);
         } else {
@@ -269,6 +274,9 @@ public final class EntityPickerScreen extends Screen {
 
     @Override
     public void tick() {
+        if (previewEntity != null) {
+            previewEntity.tickCount++;
+        }
         if (holdYaw != 0) {
             previewYaw += holdYaw * 3.0F;
         }
@@ -284,15 +292,46 @@ public final class EntityPickerScreen extends Screen {
         return super.mouseReleased(mouseX, mouseY, button);
     }
 
+    private static void prepareSpecialPreview(LivingEntity living) {
+        // Iron's Spellbooks renders the ice spider relative to its wall normal.
+        // A fresh preview entity has a zero normal, which produces NaN rotation and hides the model.
+        if (living.getClass().getName().equals("io.redspace.ironsspellbooks.entity.mobs.ice_spider.IceSpiderEntity")) {
+            try {
+                java.lang.reflect.Field normal = living.getClass().getField("normal");
+                java.lang.reflect.Field lastNormal = living.getClass().getField("lastNormal");
+                net.minecraft.world.phys.Vec3 up = new net.minecraft.world.phys.Vec3(0, 1, 0);
+                normal.set(living, up);
+                lastNormal.set(living, up);
+            } catch (ReflectiveOperationException ignored) {
+            }
+        }
+    }
+
     private void renderEntity(GuiGraphics graphics, int px, int py, int scale, int mouseX, int mouseY) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null) {
+        if (mc.level == null || selected == null) {
             return;
         }
-        Entity entity = selected.create(mc.level);
-        if (!(entity instanceof LivingEntity living)) {
-            return;
+        if (previewEntity == null || previewEntityType != selected || previewEntity.level() != mc.level) {
+            Entity entity = selected.create(mc.level);
+            if (!(entity instanceof LivingEntity living)) {
+                previewEntity = null;
+                previewEntityType = null;
+                return;
+            }
+            previewEntity = living;
+            previewEntityType = selected;
+            living.setPos(0, 0, 0);
+            living.setNoGravity(true);
+            living.setInvulnerable(true);
+            living.setDeltaMovement(0, 0, 0);
+            living.walkAnimation.setSpeed(0.0F);
+            living.attackAnim = 0.0F;
+            living.hurtTime = 0;
+            prepareSpecialPreview(living);
         }
+
+        LivingEntity living = previewEntity;
         living.setPos(0, 0, 0);
         living.setYRot(previewYaw);
         living.setYHeadRot(previewYaw);
