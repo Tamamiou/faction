@@ -4,8 +4,9 @@ license = "MIT"
 
 [[mods]]
 modId = "faction"
-version = "1.1.0"
+version = "1.1.1"
 displayName = "Faction Engine"
+logoFile = "logo.png"
 description = "Data-driven factions, relation priorities, anger propagation and faction targeting."
 authors = "tamamiou"
 

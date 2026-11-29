@@ -10,3 +10,6 @@ make_factions.py
 adjust_factions.py
 remove_goodfolk.py
 export_datapack.py
+make_logo.py
+make_logo_pe.py
+docs/MINECRAFT PE.ttf

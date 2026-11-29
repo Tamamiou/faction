@@ -1,5 +1,9 @@
 # Faction Engine
 
+<p align="center">
+  <img src="docs/logo-transparent.png" width="220" alt="Faction Engine logo">
+</p>
+
 A data-driven faction framework for NeoForge 1.21.1. Define factions, members, relations and targeting rules with data packs, plus a complete in-game editor and faction flags.
 
 ## 1.0.0 Overview
@@ -33,6 +37,12 @@ A data-driven faction framework for NeoForge 1.21.1. Define factions, members, r
 - Corrected Create: SA filter IDs and added summoned swords and technical entities
 - Added preview diagnostics for entities without a visible model
 - Removed dead client code and obsolete 8×8 flag compatibility branches
+
+## 1.1.1
+
+- Added a Minecraft PE-font project logo
+- Added a transparent logo for the README
+- Embedded the logo in the mod jar and mod list
 
 ## What it does
 
